@@ -18,6 +18,8 @@ files to/from a more git-appropriate format, and even commit / diff those change
 - **Git integration**: Commit, diff, and restore project files using Git-friendly workflows.
 - **Custom serialization**: Allows for adding custom serialization formats and options.
 - **Cross-platform**: Runs on Windows and Linux (limited features) with .NET 10.0.
+- **ACD Metadata Tracking (Custom Fork Feature)**: Automatically generates and updates a `<ProjectName>.txt` summary file in the repository root on every `l5xgit commit`, logging source `.ACD` file details, timestamps, Studio 5000 authors, and commit user/machine info.
+
 
 ### Prerequisites
 
@@ -75,6 +77,18 @@ l5xgit -h
   ```sh
   l5xgit restoreacd --acd path/to/project.ACD
   ```
+## ACD Metadata Tracking (Custom Feature)
+
+Whenever `l5xgit commit` is executed, a `<ProjectName>.txt` metadata log is automatically created or overwritten in the root directory of the target Git repository and staged alongside the exploded project files.
+
+### Recorded Information
+The generated `.txt` file captures the following audit details in UTF-8 format:
+- **Log Generation Timestamp**: Exact date and time when the `.txt` file was generated.
+- **Source File Details**: Original `.ACD` filename and full file path.
+- **Creation & Modification Audit**:
+  - File creation timestamp, Studio 5000 internal `Author`, and Windows NTFS owner.
+  - Last modification timestamp and Studio 5000 internal `Last saved by` user.
+- **Commit Environment**: Windows username, `Domain\Username`, Git `user.name`, and local machine name (`PC`) performing the commit.
 
 ## Dependency Check and `--unsafe-skip-dependency-check`
 
