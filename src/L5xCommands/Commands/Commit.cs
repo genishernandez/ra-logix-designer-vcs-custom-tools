@@ -106,6 +106,7 @@ public static class Commit
             action: async () =>
             {
                 var commitMessage = UserPrompts.GetCommitMessagePromptIfNeeded(config);
+				
                 await CommitFromAcd(acdPath, config, commitMessage, gitService, logger, unsafeSkipDependencyCheck);
             });
     }
@@ -128,6 +129,9 @@ public static class Commit
         logger?.Status(tempL5xFile.Path, "l5xploding L5X...");
 
         ExplodeL5x(tempL5xFile.Path, config.DestinationPath, unsafeSkipDependencyCheck);
+		
+		//create txt file with relevant info from acd and user
+		L5xGitLib.AcdMetadataRecorder.SaveAcdMetadata(acdPath, config.DestinationPath);		
 
         logger?.Status(config.DestinationPath, "Committing to Git repository...");
 
